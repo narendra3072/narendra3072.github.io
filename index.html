@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kondapuram Narendra — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F7F7F4;
+    --paper: #FFFFFF;
+    --ink: #14181F;
+    --ink-soft: #4A5160;
+    --line: #E3E3DE;
+    --slate: #3E5C76;
+    --slate-deep: #23384D;
+    --prompt: #1F9D63;
+    --amber: #D98E1E;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+  }
+  h1,h2,h3,.mono{ font-family: 'Space Grotesk', sans-serif; }
+  code, .term, .tag{ font-family: 'JetBrains Mono', monospace; }
+
+  a{ color: var(--slate-deep); }
+
+  .wrap{ max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  nav{
+    position: sticky; top:0; z-index: 10;
+    background: rgba(247,247,244,0.9);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content: space-between;
+    height: 60px;
+  }
+  nav .brand{ font-weight:700; font-size: 1rem; letter-spacing: 0.02em; }
+  nav .brand .dot{ color: var(--prompt); }
+  nav ul{
+    list-style:none; display:flex; gap: 28px; margin:0; padding:0;
+  }
+  nav a{
+    text-decoration:none; color: var(--ink-soft); font-size: 0.9rem; font-weight:500;
+  }
+  nav a:hover{ color: var(--slate-deep); }
+
+  header.hero{ padding: 72px 0 56px; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    color: var(--prompt);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before{ content:"# "; color: var(--ink-soft); }
+
+  h1.name{
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    line-height: 1.08;
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-grid{
+    display:grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items:center;
+  }
+  @media (max-width: 760px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  .hero-copy p{ color: var(--ink-soft); max-width: 46ch; }
+
+  .cta-row{ display:flex; gap:12px; margin-top: 26px; flex-wrap: wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 11px 18px; border-radius: 7px;
+    text-decoration:none; font-weight:600; font-size: 0.92rem;
+    border: 1px solid var(--slate-deep);
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn.primary{ background: var(--slate-deep); color: #fff; }
+  .btn.primary:hover{ background: var(--slate); }
+  .btn.ghost{ background: transparent; color: var(--slate-deep); }
+  .btn.ghost:hover{ background: var(--slate-deep); color:#fff; }
+
+  .terminal{
+    background: #14181F;
+    border-radius: 10px;
+    overflow:hidden;
+    box-shadow: 0 20px 40px -18px rgba(20,24,31,0.45);
+  }
+  .term-bar{
+    display:flex; gap:7px; padding: 12px 14px;
+    background: #1C222C;
+  }
+  .term-bar span{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .term-bar span:nth-child(1){ background:#FF5F57; }
+  .term-bar span:nth-child(2){ background:#FEBC2E; }
+  .term-bar span:nth-child(3){ background:#28C840; }
+  .term-body{
+    padding: 20px 18px 26px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.86rem;
+    color: #D7DCE5;
+    min-height: 180px;
+  }
+  .term-body .line{ white-space: pre-wrap; margin: 0 0 4px; }
+  .term-body .out{ color: var(--amber); }
+  .term-body .p{ color: var(--prompt); }
+  .cursor{
+    display:inline-block; width:7px; height:1em; background:#D7DCE5;
+    vertical-align: text-bottom; margin-left:2px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  section{ padding: 56px 0; border-top: 1px solid var(--line); }
+  section h2{
+    font-size: 1.5rem; margin: 0 0 6px;
+  }
+  .section-tag{
+    font-family:'JetBrains Mono', monospace; color: var(--ink-soft);
+    font-size: 0.78rem; margin: 0 0 22px; letter-spacing: 0.03em;
+  }
+
+  #about p{ max-width: 68ch; color: var(--ink-soft); }
+
+  .pkg-list{
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr));
+    gap: 14px;
+  }
+  .pkg{
+    background: var(--paper); border:1px solid var(--line); border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .pkg .pkg-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'JetBrains Mono', monospace; font-size:0.82rem; color: var(--prompt);
+    margin-bottom: 6px;
+  }
+  .pkg .pkg-head .v{ color: var(--ink-soft); }
+  .pkg .pkg-body{ font-size: 0.92rem; color: var(--ink); }
+
+  .timeline{ position: relative; padding-left: 26px; }
+  .timeline::before{
+    content:""; position:absolute; left:6px; top:4px; bottom:4px; width:2px;
+    background: var(--line);
+  }
+  .t-item{ position: relative; padding-bottom: 26px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:""; position:absolute; left:-26px; top:4px; width:10px; height:10px;
+    border-radius:50%; background: var(--slate-deep); border: 2px solid var(--bg);
+  }
+  .t-item .t-title{ font-weight:600; margin:0; }
+  .t-item .t-meta{ color: var(--ink-soft); font-size:0.88rem; margin: 2px 0 0; }
+
+  .card{
+    background: var(--paper); border:1px solid var(--line); border-radius: 10px;
+    padding: 22px 24px; margin-bottom: 18px;
+  }
+  .card .card-head{
+    display:flex; justify-content:space-between; align-items:flex-start; gap: 12px; flex-wrap:wrap;
+  }
+  .card h3{ margin:0 0 4px; font-size: 1.05rem; }
+  .card .org{ color: var(--ink-soft); font-size:0.9rem; margin:0 0 12px; }
+  .card .status{
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem;
+    background:#EAF4EE; color: var(--prompt); padding: 3px 9px; border-radius: 20px;
+    white-space:nowrap;
+  }
+  .card ul{ margin: 10px 0 0; padding-left: 20px; color: var(--ink-soft); }
+  .card ul li{ margin-bottom:6px; }
+  .stack{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 12px; }
+  .stack span{
+    font-family:'JetBrains Mono', monospace; font-size: 0.74rem;
+    background: var(--bg); border:1px solid var(--line); padding: 3px 9px; border-radius: 5px;
+    color: var(--slate-deep);
+  }
+
+  .cert-list{ display:grid; gap: 10px; }
+  .cert-list .cert{
+    display:flex; align-items:center; gap: 12px;
+    background: var(--paper); border:1px solid var(--line); border-radius:8px;
+    padding: 13px 16px; font-size: 0.94rem;
+  }
+  .cert .mark{ color: var(--prompt); font-family:'JetBrains Mono', monospace; }
+
+  #contact .wrap > p{ color: var(--ink-soft); max-width: 50ch; }
+  .contact-grid{
+    display:flex; gap: 14px; flex-wrap: wrap; margin-top: 22px;
+  }
+  .contact-card{
+    flex:1; min-width: 200px;
+    background: var(--paper); border:1px solid var(--line); border-radius: 10px;
+    padding: 16px 18px; text-decoration:none; color: var(--ink);
+    display:flex; flex-direction:column; gap: 4px;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .contact-card:hover{ transform: translateY(-2px); border-color: var(--slate-deep); }
+  .contact-card .label{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; color: var(--ink-soft); }
+  .contact-card .value{ font-weight:600; font-size:0.95rem; word-break: break-word; }
+
+  footer{
+    text-align:center; padding: 30px 24px 44px; color: var(--ink-soft); font-size: 0.82rem;
+  }
+
+  @media (max-width: 480px){
+    nav ul{ gap: 16px; }
+    nav ul li:nth-child(3), nav ul li:nth-child(5){ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">narendra<span class="dot">.</span>dev</div>
+    <ul>
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#education">education</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">student.py</div>
+      <h1 class="name">Kondapuram<br>Narendra</h1>
+      <p>B.Tech student in Artificial Intelligence &amp; Data Science, building a foundation in Python and SQL through coursework, an ongoing internship, and hands-on projects. Currently based in Andhra Pradesh, India.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="https://github.com/narendra3072" target="_blank" rel="noopener">View GitHub</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="term-bar"><span></span><span></span><span></span></div>
+      <div class="term-body">
+<div class="line"><span class="p">&gt;&gt;&gt; </span>import narendra as dev</div>
+<div class="line"><span class="p">&gt;&gt;&gt; </span>dev.role</div>
+<div class="line out">'AI &amp; Data Science Student'</div>
+<div class="line"><span class="p">&gt;&gt;&gt; </span>dev.stack</div>
+<div class="line out">['Python', 'SQL', 'Jupyter']</div>
+<div class="line"><span class="p">&gt;&gt;&gt; </span>dev.status</div>
+<div class="line out">'Open to internships &amp; entry-level roles'<span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-tag">01 — about</div>
+    <h2>Early career, real intent</h2>
+    <p>I'm an undergraduate focused on artificial intelligence and data science, currently interning in Python and AI application development. I like turning messy, manual processes into small working systems — my first real one manages student records for a college department. I'm looking for opportunities where I can keep building, learn from experienced engineers, and take on real responsibility early.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-tag">02 — skills</div>
+    <h2>Toolkit</h2>
+    <div class="pkg-list">
+      <div class="pkg">
+        <div class="pkg-head"><span>languages</span><span class="v">core</span></div>
+        <div class="pkg-body">Python, SQL</div>
+      </div>
+      <div class="pkg">
+        <div class="pkg-head"><span>dsa</span><span class="v">foundations</span></div>
+        <div class="pkg-body">Arrays, searching &amp; sorting basics, problem solving</div>
+      </div>
+      <div class="pkg">
+        <div class="pkg-head"><span>tools</span><span class="v">daily</span></div>
+        <div class="pkg-body">Jupyter Notebook, VS Code</div>
+      </div>
+      <div class="pkg">
+        <div class="pkg-head"><span>database</span><span class="v">core</span></div>
+        <div class="pkg-body">SQL — querying, schema basics</div>
+      </div>
+      <div class="pkg">
+        <div class="pkg-head"><span>applied</span><span class="v">core</span></div>
+        <div class="pkg-body">Data analysis, problem solving</div>
+      </div>
+      <div class="pkg">
+        <div class="pkg-head"><span>collaboration</span><span class="v">soft</span></div>
+        <div class="pkg-body">Communication, teamwork, fast learner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-tag">03 — education</div>
+    <h2>Academic path</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <p class="t-title">B.Tech — Artificial Intelligence &amp; Data Science</p>
+        <p class="t-meta">Annamacharya University, Andhra Pradesh · 2023 – Present · CGPA 8.29/10</p>
+      </div>
+      <div class="t-item">
+        <p class="t-title">Intermediate (MPC)</p>
+        <p class="t-meta">Narayana Junior College, Anantapur · 2023 · Score 9.25/10</p>
+      </div>
+      <div class="t-item">
+        <p class="t-title">Secondary School Education (SSC)</p>
+        <p class="t-meta">ZPHS, Budili, Andhra Pradesh · 2021 · CGPA 9.8/10</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-tag">04 — experience &amp; project</div>
+    <h2>What I've built</h2>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Python Programming with AI — Intern</h3>
+          <p class="org">Sri Vensy Technologies, Tirupati</p>
+        </div>
+        <span class="status">in progress</span>
+      </div>
+      <ul>
+        <li>Hands-on training in Python programming and core AI concepts.</li>
+        <li>Building practical experience through real-world application development.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>College Department Management System</h3>
+          <p class="org">Built during internship at Sri Vensy Technologies</p>
+        </div>
+      </div>
+      <ul>
+        <li>Designed a system to manage student records for a college department.</li>
+        <li>Implemented add, update, delete, and search functionality for student information.</li>
+        <li>Used Python and SQL together to keep data organized and easy to retrieve.</li>
+      </ul>
+      <div class="stack"><span>Python</span><span>SQL</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-tag">05 — training &amp; certifications</div>
+    <h2>Continued learning</h2>
+    <div class="cert-list">
+      <div class="cert"><span class="mark">✓</span> Campus Recruitment Training (CRT)</div>
+      <div class="cert"><span class="mark">✓</span> Data Science Course — Pantech E Learning</div>
+      <div class="cert"><span class="mark">✓</span> SQL Certification — Cognitive Class (IBM)</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-tag">06 — contact</div>
+    <h2>Let's talk</h2>
+    <p>Open to internships and entry-level roles in data and AI. The fastest ways to reach me are below.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:narendrakondapuram6@gmail.com">
+        <span class="label">email</span>
+        <span class="value">narendrakondapuram6@gmail.com</span>
+      </a>
+      <a class="contact-card" href="tel:8309671703">
+        <span class="label">phone</span>
+        <span class="value">8309671703</span>
+      </a>
+      <a class="contact-card" href="https://github.com/narendra3072" target="_blank" rel="noopener">
+        <span class="label">github</span>
+        <span class="value">narendra3072</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/narendra-kondapuram-5b7b55313" target="_blank" rel="noopener">
+        <span class="label">linkedin</span>
+        <span class="value">narendra-kondapuram</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>Kondapuram Narendra · Chintalapalli, Andhra Pradesh</footer>
+
+</body>
+</html>
